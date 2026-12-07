@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="origin">
+<title>Vale Day Promo · Amazon</title>
+<meta name="theme-color" content="#5b2a86">
+<!-- 06/12/2026: links da Amazon passam pelo site (a Amazon só conta a comissão com origem num site cadastrado).
+     Uso: valedaypromo.github.io/a?B0XXXXXXXX (código do produto, 10 letras/números). Abre e já vai para o
+     produto na Amazon com a etiqueta valedaypromo-20. Só aceita código válido: não vira redirecionador aberto. -->
+<style>
+  body { font-family: system-ui, sans-serif; background: #1f003c; color: #fff; margin: 0; min-height: 100vh;
+         display: flex; align-items: center; justify-content: center; text-align: center; }
+  .caixa { padding: 24px; }
+  img { width: 96px; height: 96px; border-radius: 20px; }
+  p { margin: 16px 0; font-size: 17px; }
+  a.botao { display: inline-block; background: #3bff00; color: #1f003c; font-weight: 700; text-decoration: none;
+            padding: 14px 22px; border-radius: 12px; font-size: 17px; }
+</style>
+</head>
+<body>
+<div class="caixa">
+  <img src="logo.jpg" alt="Vale Day Promo">
+  <p id="msg">Abrindo a Amazon…</p>
+  <a class="botao" id="ir" href="https://www.amazon.com.br/?tag=valedaypromo-20">Ver na Amazon</a>
+</div>
+<script>
+  // destinoAmazon é a única regra da página (testada em robo-afiliados/testes/test_site_amazon.py)
+  function destinoAmazon(busca) {
+    var q = (busca || "").replace(/^\?/, "");
+    var m = /^(?:p=)?([A-Z0-9]{10})(?:[&-].*)?$/i.exec(q);
+    return m ? "https://www.amazon.com.br/dp/" + m[1].toUpperCase() + "?tag=valedaypromo-20" : null;
+  }
+  var destino = destinoAmazon(location.search);
+  if (destino) {
+    document.getElementById("ir").href = destino;
+    location.replace(destino);
+  } else {
+    document.getElementById("msg").textContent = "Link incompleto. Toque para ver as ofertas na Amazon:";
+  }
+</script>
+</body>
+</html>
